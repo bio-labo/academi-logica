@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%232563eb'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' font-size='60'>🎓</text></svg>">
   <title>アカデミ・ロジカ（ACADEMI LOGICA）｜ 日常あるある×大学学問体験ゲーム</title>
   <style>
     :root {
@@ -148,14 +149,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(135deg, #2563eb, #8b5cf6);
-      color: #fff;
-      font-size: 1.1em;
+      color: #ffffff;
       flex-shrink: 0;
       box-shadow: 0 3px 0 #1e1b4b;
+    }
+
+    .brand-badge-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+      fill: currentColor;
     }
 
     .top-bar-right {
@@ -168,13 +175,14 @@
     .stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--bg-tint);
       border: 1.5px solid var(--border-color);
       font-size: 0.85em;
       font-weight: 700;
+      line-height: 1.2;
       white-space: nowrap;
     }
 
@@ -182,14 +190,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       padding: 6px 12px;
       border-radius: 10px;
       background: var(--bg-soft);
       border: 1.5px solid var(--border-color);
       font-size: 0.88em;
       font-weight: 700;
+      line-height: 1.2;
       transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .icon-btn.icon-only {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      font-size: 1.15em;
     }
 
     .icon-btn:hover {
@@ -991,7 +1007,11 @@
     <header class="top-bar">
       <div class="top-bar-left">
         <button type="button" class="brand-btn" id="btnHomeLogo" aria-label="タイトル画面へ戻る">
-          <span class="brand-badge">🎓</span>
+          <span class="brand-badge" aria-hidden="true">
+            <svg class="brand-badge-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+            </svg>
+          </span>
           <span id="headerAppTitle">アカデミ・ロジカ</span>
         </button>
       </div>
@@ -999,7 +1019,7 @@
         <span class="stat-pill" id="pillProgress">📚 習得: 0 / 450</span>
         <span class="stat-pill" id="pillRank">🏅 研究生</span>
         <button type="button" class="icon-btn" id="btnOpenGlossary">📖 図鑑</button>
-        <button type="button" class="icon-btn" id="btnOpenSettings" aria-label="設定を開く">⚙️</button>
+        <button type="button" class="icon-btn icon-only" id="btnOpenSettings" aria-label="設定を開く">⚙️</button>
       </div>
     </header>
 

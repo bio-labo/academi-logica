@@ -154,15 +154,18 @@
       border-radius: 11px;
       background: linear-gradient(135deg, #2563eb, #8b5cf6);
       color: #ffffff;
+      line-height: 1;
       flex-shrink: 0;
-      box-shadow: 0 3px 0 #1e1b4b;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.32);
     }
 
-    .brand-badge-icon {
-      width: 22px;
-      height: 22px;
-      display: block;
-      fill: currentColor;
+    .brand-badge-emoji {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+      transform: translate(1px, 1px);
     }
 
     .top-bar-right {
@@ -1007,11 +1010,7 @@
     <header class="top-bar">
       <div class="top-bar-left">
         <button type="button" class="brand-btn" id="btnHomeLogo" aria-label="タイトル画面へ戻る">
-          <span class="brand-badge" aria-hidden="true">
-            <svg class="brand-badge-icon" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
-            </svg>
-          </span>
+          <span class="brand-badge" aria-hidden="true"><span class="brand-badge-emoji">🎓</span></span>
           <span id="headerAppTitle">アカデミ・ロジカ</span>
         </button>
       </div>
@@ -5323,7 +5322,7 @@
         id: "inf_18",
         categoryId: "tech",
         disciplineId: "informatics",
-        caseText: "Webアプリの掲示板やニックネーム欄に、悪意ある人が `<script>パスワードを盗む命令</script>` と入力したとき、そのまま画面にHTMLとして表示すると他の人のブラウザで勝手にプログラムが動いてしまう危険がある！",
+        caseText: "Webアプリの掲示板やニックネーム欄に、悪意ある人が `\u003Cscript>パスワードを盗む命令\u003C/script>` と入力したとき、そのまま画面にHTMLとして表示すると他の人のブラウザで勝手にプログラムが動いてしまう危険がある！",
         hint: "Webサイトの入力欄に悪意あるスクリプトを埋め込み、閲覧者のブラウザ上で実行させて情報を盗む脆弱性（およびエスケープ等の対策）。",
         choices: ["クロスサイトスクリプティング（XSS）", "バッファオーバーフロー", "ブルートフォース攻撃", "DNSスプーフィング"],
         answerIndex: 0,

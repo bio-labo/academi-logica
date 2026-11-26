@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>アカデミ・ロジカ 公式アプリアイコン高画質保存</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.72);
+    --border: rgba(255, 255, 255, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "BIZ UDPGothic", sans-serif;
+    background: radial-gradient(circle at 50% 20%, #172554 0%, #0f172a 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb, #8b5cf6);
+    color: white;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  p.desc {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+
+  .icon-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 8px 0;
+    filter: drop-shadow(0 14px 28px rgba(37, 99, 235, 0.38));
+  }
+
+  #iconPreview {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 48px;
+    object-fit: cover;
+  }
+
+  .spec-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 3px 10px;
+    border-radius: 8px;
+  }
+
+  .btn-save {
+    width: 100%;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 900;
+    padding: 14px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .btn-save:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  .hint-box {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    text-align: left;
+    width: 100%;
+  }
+
+  .back-link {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .back-link:hover { color: #93c5fd; }
+
+  #renderCanvas { display: none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <span class="badge">ACADEMI LOGICA ASSETS</span>
+  <h1>アカデミ・ロジカ<br>公式アプリアイコン</h1>
+  <p class="desc">Retina・4Kディスプレイ対応<br>App Store / Google Play公式規格の超高画質PNG</p>
+
+  <div class="spec-tag">✨ 解像度: 1024 × 1024 px (最高品質)</div>
+
+  <div class="icon-wrapper">
+    <!-- JS無効環境向けベクターSVGフォールバック -->
+    <svg id="iconSvgPreview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="100%" height="100%" style="border-radius:48px; display:block;">
+      <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e3a8a"/>
+          <stop offset="50%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#0ea5e9"/>
+        </linearGradient>
+      </defs>
+      <rect width="1024" height="1024" rx="224" ry="224" fill="url(#bgGrad)"/>
+      <!-- 開いた専門書（簡易SVG） -->
+      <rect x="190" y="515" width="644" height="310" rx="20" fill="#172554"/>
+      <path d="M216,530 Q364,500 512,550 L512,780 Q364,730 216,760 Z" fill="#f8fafc"/>
+      <path d="M808,530 Q660,500 512,550 L512,780 Q660,730 808,760 Z" fill="#e2e8f0"/>
+      <!-- 角帽（簡易SVG） -->
+      <path d="M352,370 L352,465 Q512,525 672,465 L672,370 Z" fill="#1e293b"/>
+      <polygon points="512,215 795,335 512,455 229,335" fill="#0f172a" stroke="#475569" stroke-width="8"/>
+      <line x1="740" y1="358" x2="740" y2="510" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"/>
+    </svg>
+    <img id="iconPreview" style="display:none;" alt="アカデミ・ロジカ 公式アイコン">
+  </div>
+
+  <a id="downloadBtn" class="btn-save" download="academi-logica-icon-1024x1024.png">
+    <span>📥</span> 写真（PNG）に保存する
+  </a>
+
+  <div class="hint-box">
+    💡 <strong>保存方法：</strong><br>
+    ・ボタンを押すと高画質PNG（1024×1024）がダウンロードされます。<br>
+    ・iPhone等の場合は、<strong>上のアイコンを長押し ➔「写真に追加」</strong>でも直接カメラロールに最高画質で保存できます！
+  </div>
+
+  <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+    <a href="index.html" class="back-link">⬅️ アカデミへ戻る</a>
+  </div>
+</div>
+
+<canvas id="renderCanvas" width="1024" height="1024"></canvas>
+
+<script>
+  function drawSparkle(ctx, x, y, r, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -r);
+    ctx.quadraticCurveTo(0, 0, r, 0);
+    ctx.quadraticCurveTo(0, 0, 0, r);
+    ctx.quadraticCurveTo(0, 0, -r, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -r);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderUltraHdIcon() {
+    const canvas = document.getElementById('renderCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 1024;
+    const H = 1024;
+    const R = 224;
+
+    ctx.save();
+    // 1. 角丸クリッピング
+    ctx.beginPath();
+    ctx.moveTo(R, 0);
+    ctx.lineTo(W - R, 0);
+    ctx.quadraticCurveTo(W, 0, W, R);
+    ctx.lineTo(W, H - R);
+    ctx.quadraticCurveTo(W, H, W - R, H);
+    ctx.lineTo(R, H);
+    ctx.quadraticCurveTo(0, H, 0, H - R);
+    ctx.lineTo(0, R);
+    ctx.quadraticCurveTo(0, 0, R, 0);
+    ctx.closePath();
+    ctx.clip();
+
+    // 2. 背景グラデーション（アカデミックロイヤルブルー ➔ スカイブルー）
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0.0, '#1e3a8a');
+    bgGrad.addColorStop(0.5, '#2563eb');
+    bgGrad.addColorStop(1.0, '#0ea5e9');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // 3. 5大ジャンルカラーをほのかに感じるバックオーラ
+    const aura1 = ctx.createRadialGradient(260, 320, 20, 260, 320, 360);
+    aura1.addColorStop(0.0, 'rgba(139, 92, 246, 0.34)');  // 人文・パープル
+    aura1.addColorStop(1.0, 'rgba(139, 92, 246, 0.0)');
+    ctx.fillStyle = aura1;
+    ctx.fillRect(0, 0, W, H);
+
+    const aura2 = ctx.createRadialGradient(780, 320, 20, 780, 320, 340);
+    aura2.addColorStop(0.0, 'rgba(236, 72, 153, 0.24)');  // 心と脳・ピンク
+    aura2.addColorStop(1.0, 'rgba(236, 72, 153, 0.0)');
+    ctx.fillStyle = aura2;
+    ctx.fillRect(0, 0, W, H);
+
+    const aura3 = ctx.createRadialGradient(512, 650, 30, 512, 650, 420);
+    aura3.addColorStop(0.0, 'rgba(16, 185, 129, 0.22)');  // 社会・エメラルド
+    aura3.addColorStop(1.0, 'rgba(16, 185, 129, 0.0)');
+    ctx.fillStyle = aura3;
+    ctx.fillRect(0, 0, W, H);
+
+    // 4. 上部光沢グロスハイライト
+    const glossGrad = ctx.createLinearGradient(0, 0, 0, H * 0.45);
+    glossGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.20)');
+    glossGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+    ctx.fillStyle = glossGrad;
+    ctx.fillRect(0, 0, W, H * 0.45);
+
+    // 5. 開いた分厚い専門書（下側土台）
+    ctx.save();
+    // 本全体のドロップシャドウ
+    ctx.save();
+    ctx.shadowColor = 'rgba(15, 23, 42, 0.6)';
+    ctx.shadowBlur = 36;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 22;
+    ctx.beginPath();
+    ctx.roundRect(172, 516, 680, 324, 24);
+    ctx.fillStyle = '#0f172a';
+    ctx.fill();
+    ctx.restore();
+
+    // 分厚いハードカバー表紙（ディープネイビー＆ゴールドライン）
+    const coverGrad = ctx.createLinearGradient(172, 516, 852, 840);
+    coverGrad.addColorStop(0.0, '#1e293b');
+    coverGrad.addColorStop(0.5, '#0f172a');
+    coverGrad.addColorStop(1.0, '#020617');
+    ctx.beginPath();
+    ctx.roundRect(172, 516, 680, 324, 24);
+    ctx.fillStyle = coverGrad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    // 分厚いページ小口（何層にも重なる白いページ）
+    ctx.beginPath();
+    ctx.moveTo(202, 744);
+    ctx.quadraticCurveTo(356, 718, 512, 766);
+    ctx.quadraticCurveTo(668, 718, 822, 744);
+    ctx.lineTo(822, 804);
+    ctx.quadraticCurveTo(668, 778, 512, 824);
+    ctx.quadraticCurveTo(356, 778, 202, 804);
+    ctx.closePath();
+    const edgeGrad = ctx.createLinearGradient(0, 744, 0, 824);
+    edgeGrad.addColorStop(0.0, '#cbd5e1');
+    edgeGrad.addColorStop(0.5, '#94a3b8');
+    edgeGrad.addColorStop(1.0, '#64748b');
+    ctx.fillStyle = edgeGrad;
+    ctx.fill();
+
+    // 小口のページ積層ライン
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.lineWidth = 3;
+    [16, 32, 48].forEach(offset => {
+      ctx.beginPath();
+      ctx.moveTo(204, 744 + offset);
+      ctx.quadraticCurveTo(356, 718 + offset, 512, 766 + offset);
+      ctx.quadraticCurveTo(668, 718 + offset, 820, 744 + offset);
+      ctx.stroke();
+    });
+
+    // 左ページ（見開き上面）
+    const leftPage = ctx.createLinearGradient(202, 520, 512, 766);
+    leftPage.addColorStop(0.0, '#ffffff');
+    leftPage.addColorStop(1.0, '#e2e8f0');
+    ctx.beginPath();
+    ctx.moveTo(202, 526);
+    ctx.quadraticCurveTo(356, 488, 512, 540);
+    ctx.lineTo(512, 766);
+    ctx.quadraticCurveTo(356, 718, 202, 744);
+    ctx.closePath();
+    ctx.fillStyle = leftPage;
+    ctx.fill();
+
+    // 右ページ（見開き上面）
+    const rightPage = ctx.createLinearGradient(512, 540, 822, 744);
+    rightPage.addColorStop(0.0, '#e2e8f0');
+    rightPage.addColorStop(0.3, '#f8fafc');
+    rightPage.addColorStop(1.0, '#cbd5e1');
+    ctx.beginPath();
+    ctx.moveTo(512, 540);
+    ctx.quadraticCurveTo(668, 488, 822, 526);
+    ctx.lineTo(822, 744);
+    ctx.quadraticCurveTo(668, 718, 512, 766);
+    ctx.closePath();
+    ctx.fillStyle = rightPage;
+    ctx.fill();
+
+    // ページ上の知のテキストライン（左・右）
+    ctx.strokeStyle = 'rgba(37, 99, 235, 0.35)';
+    ctx.lineWidth = 9;
+    ctx.lineCap = 'round';
+    [584, 622, 660, 698].forEach((ly, i) => {
+      const endX = i === 3 ? 420 : 472;
+      ctx.beginPath();
+      ctx.moveTo(240, ly);
+      ctx.lineTo(endX, ly + 8);
+      ctx.stroke();
+
+      const rEndX = i === 3 ? 720 : 784;
+      ctx.beginPath();
+      ctx.moveTo(552, ly + 8);
+      ctx.lineTo(rEndX, ly);
+      ctx.stroke();
+    });
+
+    // 中央綴じ目の影
+    const spineShadow = ctx.createLinearGradient(484, 0, 540, 0);
+    spineShadow.addColorStop(0.0, 'rgba(15, 23, 42, 0.0)');
+    spineShadow.addColorStop(0.5, 'rgba(15, 23, 42, 0.35)');
+    spineShadow.addColorStop(1.0, 'rgba(15, 23, 42, 0.0)');
+    ctx.fillStyle = spineShadow;
+    ctx.fillRect(484, 530, 56, 238);
+    ctx.restore();
+
+    // 6. 立体角帽（モルタルボード・本の上に堂々と配置）
+    ctx.save();
+    // 角帽全体のドロップシャドウ
+    ctx.save();
+    ctx.shadowColor = 'rgba(2, 6, 23, 0.65)';
+    ctx.shadowBlur = 34;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 20;
+
+    // 頭にかぶるクラウン（台座）
+    const crownGrad = ctx.createLinearGradient(352, 360, 672, 500);
+    crownGrad.addColorStop(0.0, '#334155');
+    crownGrad.addColorStop(0.5, '#1e293b');
+    crownGrad.addColorStop(1.0, '#0f172a');
+    ctx.beginPath();
+    ctx.moveTo(352, 365);
+    ctx.lineTo(352, 468);
+    ctx.quadraticCurveTo(512, 540, 672, 468);
+    ctx.lineTo(672, 365);
+    ctx.closePath();
+    ctx.fillStyle = crownGrad;
+    ctx.fill();
+    ctx.restore();
+
+    // クラウン下部のゴールドライン装飾
+    ctx.beginPath();
+    ctx.moveTo(352, 456);
+    ctx.quadraticCurveTo(512, 526, 672, 456);
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    // ひし形の天板（モルタルボード）の厚み（下辺）
+    ctx.beginPath();
+    ctx.moveTo(212, 338);
+    ctx.lineTo(512, 466);
+    ctx.lineTo(812, 338);
+    ctx.lineTo(812, 354);
+    ctx.lineTo(512, 482);
+    ctx.lineTo(212, 354);
+    ctx.closePath();
+    ctx.fillStyle = '#020617';
+    ctx.fill();
+
+    // ひし形の天板（上面）
+    const boardGrad = ctx.createLinearGradient(212, 200, 812, 466);
+    boardGrad.addColorStop(0.0, '#475569');
+    boardGrad.addColorStop(0.45, '#1e293b');
+    boardGrad.addColorStop(1.0, '#0f172a');
+    ctx.beginPath();
+    ctx.moveTo(512, 200);
+    ctx.lineTo(812, 338);
+    ctx.lineTo(512, 466);
+    ctx.lineTo(212, 338);
+    ctx.closePath();
+    ctx.fillStyle = boardGrad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // ゴールドのタッセル（中央ボタンから右端へ垂れる紐と房）
+    ctx.beginPath();
+    ctx.moveTo(512, 332);
+    ctx.quadraticCurveTo(645, 342, 744, 384);
+    ctx.lineTo(744, 514);
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 12;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    // 中央のゴールドボタン
+    const btnGrad = ctx.createRadialGradient(508, 328, 3, 512, 332, 20);
+    btnGrad.addColorStop(0.0, '#fef08a');
+    btnGrad.addColorStop(0.6, '#f59e0b');
+    btnGrad.addColorStop(1.0, '#b45309');
+    ctx.beginPath();
+    ctx.arc(512, 332, 18, 0, Math.PI * 2);
+    ctx.fillStyle = btnGrad;
+    ctx.fill();
+
+    // 垂れ下がったタッセルの房（フサ）
+    const tasselGrad = ctx.createLinearGradient(724, 504, 764, 586);
+    tasselGrad.addColorStop(0.0, '#fde047');
+    tasselGrad.addColorStop(0.6, '#f59e0b');
+    tasselGrad.addColorStop(1.0, '#d97706');
+    ctx.beginPath();
+    ctx.moveTo(744, 504);
+    ctx.lineTo(766, 582);
+    ctx.quadraticCurveTo(744, 594, 722, 582);
+    ctx.closePath();
+    ctx.fillStyle = tasselGrad;
+    ctx.fill();
+
+    ctx.restore(); // 角帽解除
+
+    // 7. 知のきらめきスパークル
+    drawSparkle(ctx, 220, 225, 24, 'rgba(254, 240, 138, 0.92)');
+    drawSparkle(ctx, 800, 220, 28, 'rgba(255, 255, 255, 0.9)');
+    drawSparkle(ctx, 815, 785, 22, 'rgba(147, 197, 253, 0.88)');
+    drawSparkle(ctx, 210, 775, 20, 'rgba(255, 255, 255, 0.82)');
+
+    ctx.restore(); // 全体クリップ解除
+
+    // 8. PNG生成 & 反映
+    const pngDataUrl = canvas.toDataURL('image/png', 1.0);
+    const preview = document.getElementById('iconPreview');
+    const svgPreview = document.getElementById('iconSvgPreview');
+    const dlBtn = document.getElementById('downloadBtn');
+
+    if (preview) {
+      preview.src = pngDataUrl;
+      preview.style.display = 'block';
+    }
+    if (svgPreview) {
+      svgPreview.style.display = 'none';
+    }
+    if (dlBtn) {
+      dlBtn.href = pngDataUrl;
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', renderUltraHdIcon);
+</script>
+</body>
+</html>

@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>アカデミ・ロジカ (ACADEMI LOGICA) 公式ポータル ｜ 日常あるある×大学学問先取りゲーム</title>
+<meta name="description" content="「テスト前になぜか掃除したくなる」日常あるあるを大学の学問（心理学・経済学・法学・AI・哲学など全15学科）で解き明かす！4段講義＋確認クイズ450問＋大学用語図鑑完備。完全無料・登録不要。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アカデミ・ロジカ (ACADEMI LOGICA) 公式紹介サイト">
+<meta property="og:description" content="5大ジャンル×15学科×全450用語！日常あるあるから大学の学問を先取り体験できる新感覚学習ゲーム。">
+<meta name="theme-color" content="#070d1f">
+<style>
+  :root {
+    --bg-dark: #060b1a;
+    --bg-card: rgba(15, 23, 42, 0.85);
+    --border-color: rgba(59, 130, 246, 0.28);
+    --blue: #3b82f6;
+    --sky: #38bdf8;
+    --gold: #fbbf24;
+    --mind: #ec4899;
+    --biz: #f59e0b;
+    --soc: #10b981;
+    --tech: #0ea5e9;
+    --hum: #8b5cf6;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Meiryo", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+    background-image:
+      radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 85% 50%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 45% 90%, rgba(14, 165, 233, 0.15) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 🌟 ナビバー */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(6, 11, 26, 0.9);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+
+  .btn-back-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #93c5fd;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .brand-icon-img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    box-shadow: 0 0 16px rgba(37, 99, 235, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    object-fit: cover;
+  }
+
+  .brand-text {
+    font-size: 1.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 30%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #2563eb, #8b5cf6);
+    padding: 2px 7px;
+    border-radius: 6px;
+    color: #fff;
+    -webkit-text-fill-color: #fff;
+    margin-left: 5px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+  }
+  .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.86rem; font-weight: 700; }
+  .nav-links a:hover { color: #93c5fd; }
+
+  .btn-play-nav {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 900 !important;
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.45);
+  }
+
+  .mobile-quick-nav {
+    display: none;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 6px 16px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    scrollbar-width: none;
+  }
+  .mobile-quick-nav::-webkit-scrollbar { display: none; }
+  .mobile-quick-nav a {
+    flex-shrink: 0;
+    text-decoration: none;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  /* 🚀 ヒーロー */
+  .hero-section { padding: 60px 0 50px; text-align: center; }
+
+  .hero-tag {
+    display: inline-flex;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.42);
+    color: #93c5fd;
+    font-size: 0.84rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+  }
+
+  .hero-icon-wrap {
+    width: 132px;
+    height: 132px;
+    margin: 0 auto 24px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 36px rgba(37, 99, 235, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: floatAnim 4s ease-in-out infinite;
+  }
+  .hero-icon-wrap img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  @keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 5vw, 3.45rem);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .hero-title .glow {
+    background: linear-gradient(135deg, #fff 15%, #93c5fd 55%, #fbbf24 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.96rem, 2.2vw, 1.15rem);
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 30px;
+    font-weight: 600;
+  }
+
+  .btn-huge-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 46px;
+    border-radius: 16px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45), 0 0 28px rgba(56, 189, 248, 0.3);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    transition: transform 0.2s;
+  }
+  .btn-huge-play:hover { transform: translateY(-3px); }
+
+  /* 📊 スタッツ */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 30px 0 80px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 22px;
+    text-align: center;
+  }
+  .stat-num { font-size: 2.3rem; font-weight: 900; line-height: 1.1; margin-bottom: 6px; }
+  .stat-label { font-size: 0.92rem; font-weight: 800; color: #fff; }
+  .stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+
+  /* セクション共通 */
+  .section-wrap { margin-bottom: 88px; }
+  .section-head { text-align: center; margin-bottom: 36px; }
+  .section-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.38);
+    color: #93c5fd;
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 900; margin-bottom: 8px; }
+  .section-desc { color: var(--text-secondary); font-size: 0.94rem; max-width: 660px; margin: 0 auto; }
+
+  /* 📖 インタラクティブ「あるある ➔ 大学講義」体験 */
+  .lecture-demo-box {
+    background: var(--bg-card);
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    border-radius: 24px;
+    padding: 26px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .demo-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .demo-tab-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .demo-tab-btn.active {
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    border-color: #93c5fd;
+    color: #fff;
+  }
+
+  .step-block {
+    background: rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .step-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+
+  .step-pill.s1 { background: #ec4899; }
+  .step-pill.s2 { background: #2563eb; }
+  .step-pill.s3 { background: #10b981; }
+  .step-pill.s4 { background: #f59e0b; color: #0f172a; }
+
+  /* 🏛️ 5大ジャンル × 15学科 */
+  .genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  .genre-card {
+    background: var(--bg-card);
+    border: 1.5px solid;
+    border-radius: 20px;
+    padding: 22px;
+  }
+  .genre-card.mind { border-color: rgba(236, 72, 153, 0.45); }
+  .genre-card.biz  { border-color: rgba(245, 158, 11, 0.45); }
+  .genre-card.soc  { border-color: rgba(16, 185, 129, 0.45); }
+  .genre-card.tech { border-color: rgba(14, 165, 233, 0.45); }
+  .genre-card.hum  { border-color: rgba(139, 92, 246, 0.45); }
+
+  .genre-card h3 { font-size: 1.18rem; font-weight: 900; margin-bottom: 8px; }
+  .disc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+  .disc-pill {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+  .genre-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ⚙️ 機能カード */
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .feat-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 20px; }
+  .feat-card h4 { font-size: 1.04rem; font-weight: 900; margin-bottom: 6px; color: #93c5fd; }
+  .feat-card p { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ⚡ お試しクイズ */
+  .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .sample-question-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 20px; }
+  .sample-q-badge { font-size: 0.72rem; font-weight: 900; padding: 3px 10px; border-radius: 6px; color: #fff; display: inline-block; margin-bottom: 8px; }
+  .sample-q-text { font-size: 0.92rem; font-weight: 800; margin-bottom: 12px; }
+  .sample-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sample-choice-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sample-choice-btn.correct { background: rgba(16, 185, 129, 0.25); border-color: #10b981; color: #6ee7b7; }
+  .sample-choice-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+  .sample-feedback {
+    margin-top: 10px; font-size: 0.78rem; font-weight: 800; padding: 8px 10px;
+    border-radius: 8px; display: none;
+  }
+  .sample-feedback.show { display: block; }
+  .sample-feedback.ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .sample-feedback.ng { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+  /* ❓ FAQ */
+  .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; }
+  .faq-q { padding: 16px 20px; font-weight: 800; font-size: 0.94rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .faq-q::after { content: '+'; font-size: 1.3rem; color: #93c5fd; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a { padding: 0 20px 16px; font-size: 0.86rem; color: var(--text-secondary); display: none; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 12px; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* 📩 フッター */
+  .footer-cta {
+    text-align: center;
+    background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.2), transparent 70%);
+    padding: 74px 20px;
+    border-top: 1px solid var(--border-color);
+  }
+  .footer-links { display: flex; justify-content: center; gap: 22px; margin: 26px 0; font-size: 0.85rem; flex-wrap: wrap; }
+  .footer-links a { color: var(--text-secondary); text-decoration: none; }
+  .footer-links a:hover { color: #93c5fd; }
+
+  .floating-play-cta {
+    display: none; position: fixed; bottom: 16px; right: 16px; z-index: 95;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; text-decoration: none;
+    padding: 12px 20px; border-radius: 999px; font-size: 0.9rem; font-weight: 900;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); border: 1.5px solid rgba(255, 255, 255, 0.35);
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: flex; }
+    .floating-play-cta { display: inline-flex; }
+    .btn-huge-play { width: 100%; padding: 16px 24px; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#" onclick="openLogicaPortal(); return false;" class="btn-back-portal">⬅️ ポータル</a>
+      <a href="#" class="brand">
+        <img id="navAcademiIcon" class="brand-icon-img" alt="アカデミ・ロジカ アイコン">
+        <span class="brand-text">アカデミ・ロジカ <span class="brand-badge">Ver 1.0</span></span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#preview">講義体験</a></li>
+      <li><a href="#genres">5大ジャンル</a></li>
+      <li><a href="#features">機能紹介</a></li>
+      <li><a href="#quiz">お試しクイズ</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="index.html" class="btn-play-nav">🎓 今すぐ体験</a></li>
+    </ul>
+  </div>
+  <nav class="mobile-quick-nav" aria-label="クイックナビ">
+    <a href="#" onclick="openLogicaPortal(); return false;" style="border-color:rgba(56,189,248,0.5); color:#93c5fd;">🏠 ポータル</a>
+    <a href="#preview">📖 講義体験</a>
+    <a href="#genres">🏛️ 15学科</a>
+    <a href="#features">⚙️ 機能</a>
+    <a href="#quiz">⚡ クイズ</a>
+    <a href="#faq">❓ FAQ</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 🚀 ヒーロー -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-tag">
+        <span>✨ LOGICA PORTAL 公式タイトル ｜ 日常あるある × 大学の学問先取り</span>
+      </div>
+
+      <div class="hero-icon-wrap">
+        <img id="heroAcademiIcon" alt="アカデミ・ロジカ 公式アイコン">
+      </div>
+
+      <h1 class="hero-title">
+        「なんでこうなるの？」を、<br>
+        <span class="glow">大学の知恵で解き明かす。</span>
+      </h1>
+
+      <p class="hero-sub">
+        「テスト前になぜか掃除したくなる」「つまらない映画を途中でやめられない」……<br>
+        身近な“あるある事件”から、<strong>5大ジャンル・15学科・全450の大学用語</strong>を先取り体験！本格4段講義＋確認クイズで楽しく身につく。
+      </p>
+
+      <a href="index.html" class="btn-huge-play">
+        <span>🎓 今すぐ大学の学問を体験する</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 📊 スタッツ -->
+  <section class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--sky);">450<span style="font-size:1.2rem;">用語</span></div>
+        <div class="stat-label">📖 日常あるある事件簿</div>
+        <div class="stat-sub">全450問＋大学用語図鑑収録</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--gold);">15<span style="font-size:1.2rem;">学科</span></div>
+        <div class="stat-label">🏛️ 5大ジャンル完全網羅</div>
+        <div class="stat-sub">心理・経済・法・AI・哲学など</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--mind);">2<span style="font-size:1.2rem;">段階</span></div>
+        <div class="stat-label">🎓 先取り講義 ➔ クイズ</div>
+        <div class="stat-sub">初心者も安心の4段構成スライド</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--soc);">0<span style="font-size:1.2rem;">円</span></div>
+        <div class="stat-label">🆓 完全無料・登録不要</div>
+        <div class="stat-sub">ダークテーマ・文字拡大対応</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📖 4段構成・先取り講義体験 -->
+  <section id="preview" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">4-STEP LECTURE PREVIEW</span>
+      <h2 class="section-title">「講義 ➔ クイズ」2ステップ学習を体験！</h2>
+      <p class="section-desc">用語を知らなくても大丈夫。まずは日常のあるあるから仕組みを学ぶ4段講義を見てみよう！</p>
+    </div>
+
+    <div class="lecture-demo-box">
+      <div class="demo-tabs">
+        <button type="button" class="demo-tab-btn active" onclick="switchLectureDemo('psy', this)">🧠 テスト前の掃除</button>
+        <button type="button" class="demo-tab-btn" onclick="switchLectureDemo('biz', this)">💰 映画をやめられない</button>
+        <button type="button" class="demo-tab-btn" onclick="switchLectureDemo('ai', this)">🤖 AIのもっともらしい嘘</button>
+      </div>
+
+      <div class="step-block">
+        <span class="step-pill s1">STEP 1：まずは日常のあるあるを想像しよう</span>
+        <p id="lecStep1" style="font-size:0.92rem; font-weight:700;"></p>
+      </div>
+      <div class="step-block">
+        <span class="step-pill s2">STEP 2：これを説明する大学用語</span>
+        <div id="lecStep2Main" style="font-size:1.2rem; font-weight:900; color:#93c5fd;"></div>
+        <div id="lecStep2Sub" style="font-size:0.8rem; color:var(--text-muted);"></div>
+      </div>
+      <div class="step-block">
+        <span class="step-pill s3">STEP 3：なぜそうなる？（本質メカニズム）</span>
+        <p id="lecStep3" style="font-size:0.88rem; color:var(--text-secondary);"></p>
+      </div>
+      <div class="step-block" style="margin-bottom:0;">
+        <span class="step-pill s4">STEP 4：🎓 大学での学び・教授の補足メモ</span>
+        <p id="lecStep4" style="font-size:0.86rem; color:#fde68a;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🏛️ 5大ジャンル × 15学科 -->
+  <section id="genres" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">5 GENRES &amp; 15 DISCIPLINES</span>
+      <h2 class="section-title">5大ジャンル × 全15学科ラインナップ</h2>
+      <p class="section-desc">文系・理系の枠を超えて、世の中の仕組みを楽しく先取り！</p>
+    </div>
+
+    <div class="genres-grid">
+      <div class="genre-card mind">
+        <h3 style="color:#f472b6;">🧠 ① 心と脳の学問</h3>
+        <div class="disc-pills"><span class="disc-pill">💭 心理学</span><span class="disc-pill">🧩 認知科学</span><span class="disc-pill">⚡ 行動科学</span></div>
+        <p class="genre-desc">「なんでこう思っちゃうの？」人の心・記憶・無意識のクセや防衛反応を科学的に解き明かす。</p>
+      </div>
+
+      <div class="genre-card biz">
+        <h3 style="color:#fbbf24;">💰 ② お金とビジネスの学問</h3>
+        <div class="disc-pills"><span class="disc-pill">📈 経済学</span><span class="disc-pill">🏢 経営学</span><span class="disc-pill">🛒 行動経済学</span></div>
+        <p class="genre-desc">「なんでつい買っちゃうの？」世の中のお金の流れ・商売の戦略・人間がつい陥る心のワナを学ぶ。</p>
+      </div>
+
+      <div class="genre-card soc">
+        <h3 style="color:#34d399;">⚖️ ③ ルールと社会の学問</h3>
+        <div class="disc-pills"><span class="disc-pill">📜 法学</span><span class="disc-pill">🌐 社会学</span><span class="disc-pill">🏫 教育学</span></div>
+        <p class="genre-desc">「なぜ空気を読んじゃうの？」契約やSNSトラブルを守る盾・流行や炎上の正体を解く。</p>
+      </div>
+
+      <div class="genre-card tech">
+        <h3 style="color:#38bdf8;">💻 ④ データと未来の学問</h3>
+        <div class="disc-pills"><span class="disc-pill">🔐 情報科学</span><span class="disc-pill">📊 データサイエンス</span><span class="disc-pill">🤖 AI・計算機科学</span></div>
+        <p class="genre-desc">「なぜAIやおすすめは賢いの？」セキュリティ・統計のウソの見抜き方・AIの仕組みを知る。</p>
+      </div>
+
+      <div class="genre-card hum">
+        <h3 style="color:#a78bfa;">🤔 ⑤ 言葉と思考の学問</h3>
+        <div class="disc-pills"><span class="disc-pill">🦉 哲学・倫理学</span><span class="disc-pill">💬 言語学</span><span class="disc-pill">🏺 歴史学</span></div>
+        <p class="genre-desc">「正解のない問い」に人類が何千年もかけて磨いてきた思考の武器や言葉の正体に迫る。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⚙️ 機能紹介 -->
+  <section id="features" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FEATURES</span>
+      <h2 class="section-title">学びが続く充実のサポート機能</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><h4>📖 大学用語図鑑（450語）</h4><p>習得した用語が図鑑に登録！キーワード検索やジャンル絞り込みでいつでも復習できる。</p></div>
+      <div class="feat-card"><h4>🎲 全学問ミックス（5問挑戦）</h4><p>全15学科の枠を超えたランダム出題で、総合的な教養力と連続正解コンボに挑戦！</p></div>
+      <div class="feat-card"><h4>⚡ クイズ直行ショートカット</h4><p>講義で仕組みを学んだ後はもちろん、復習したいときは「⚡ クイズへ直行」ですぐ演習可能。</p></div>
+      <div class="feat-card"><h4>🌓 快適アクセシビリティ</h4><p>ライト/ダークテーマ切替、文字サイズ拡大（標準/大）、効果音ON/OFFをワンタップ設定。</p></div>
+    </div>
+  </section>
+
+  <!-- ⚡ お試しクイズ -->
+  <section id="quiz" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">TRY QUIZ</span>
+      <h2 class="section-title">あるある事件簿クイズに挑戦！</h2>
+    </div>
+    <div class="quiz-grid">
+      <div class="sample-question-box">
+        <span class="sample-q-badge" style="background:#ec4899;">心理学</span>
+        <div class="sample-q-text">お化け屋敷のドキドキを「この人への恋のドキドキだ！」と脳が錯覚してしまう心理現象は？</div>
+        <div class="sample-choices">
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, true, '正解！恐怖や緊張による心拍上昇を恋愛と誤認する「吊り橋効果（生理的覚醒の誤帰属）」だよ！')">吊り橋効果</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'それは途中中断の記憶が残りやすい効果！正解は「吊り橋効果」だよ。')">ツァイガルニク効果</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'それは繰り返し会うと好きになる効果！正解は「吊り橋効果」だよ。')">ザイオンス効果</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'それは思い込みで薬が効く効果！正解は「吊り橋効果」だよ。')">プラシーボ効果</button>
+        </div>
+        <div class="sample-feedback"></div>
+      </div>
+
+      <div class="sample-question-box">
+        <span class="sample-q-badge" style="background:#f59e0b; color:#0f172a;">行動経済学</span>
+        <div class="sample-q-text">「せっかくチケット代2,000円を払ったし…」とつまらない映画を最後まで見続けてしまうワナは？</div>
+        <div class="sample-choices">
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'それは最初の数字が基準になる現象！正解は「サンクコスト効果（埋没費用）」だよ。')">アンカリング効果</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, true, '正解！すでに払って戻らないコストがもったいなくて合理的判断ができなくなる「サンクコスト効果」だよ！')">サンクコスト効果</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'それは多数派に流される現象！正解は「サンクコスト効果」だよ。')">バンドワゴン効果</button>
+          <button type="button" class="sample-choice-btn" onclick="answerSampleQuiz(this, false, 'それは期待で成績が伸びる効果！正解は「サンクコスト効果」だよ。')">ピグマリオン効果</button>
+        </div>
+        <div class="sample-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ❓ FAQ -->
+  <section id="faq" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Q. 専門用語を全く知らなくても遊べますか？</div>
+        <div class="faq-a">はい！学科を選ぶとまず「日常あるある ➔ 用語 ➔ 仕組み ➔ 大学メモ」の4段講義スライドでわかりやすく学べるので、予備知識ゼロから楽しめます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Q. 中学生や高校生でも理解できますか？</div>
+        <div class="faq-a">もちろんです！進路選びや大学での学びのイメージ作りにもぴったりな内容になっています。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Q. 無料で遊べますか？</div>
+        <div class="faq-a">完全無料・アカウント登録不要・ブラウザ完結で、スマホでもPCでもすぐ遊べます！</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-cta">
+  <div class="container">
+    <h2 style="font-size:clamp(1.7rem, 3.8vw, 2.4rem); font-weight:900; margin-bottom:14px;">
+      日常が、そのまま大学の知恵に変わる。
+    </h2>
+    <p style="color:var(--text-secondary); max-width:540px; margin:0 auto 28px; font-size:0.95rem;">
+      5大ジャンル×15学科×450用語を、今すぐブラウザで体験しよう！
+    </p>
+    <a href="index.html" class="btn-huge-play"><span>🎓 アカデミ・ロジカを起動する</span></a>
+
+    <div class="footer-links">
+      <a href="index.html">アカデミ・ロジカを起動</a>
+      <a href="#" onclick="openLogicaPortal(); return false;">LOGICA PORTAL（総合トップ）</a>
+      <a href="#preview">講義体験</a>
+      <a href="#genres">15学科</a>
+      <a href="#features">機能紹介</a>
+      <a href="#quiz">お試しクイズ</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div style="font-size:0.76rem; color:var(--text-muted);">&copy; 2026 Academi-Logica Project (Ver 1.0). All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a href="index.html" class="floating-play-cta">🎓 今すぐ体験</a>
+
+<script>
+/* ============================================================================
+   1. アカデミ・ロジカ 公式アイコン（icon.html 再現）
+============================================================================ */
+function drawSparkle(ctx, x, y, r, color) {
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = color;
+  ctx.beginPath(); ctx.moveTo(0, -r);
+  ctx.quadraticCurveTo(0, 0, r, 0); ctx.quadraticCurveTo(0, 0, 0, r);
+  ctx.quadraticCurveTo(0, 0, -r, 0); ctx.quadraticCurveTo(0, 0, 0, -r);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+function createAcademiIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(R, 0); ctx.lineTo(W - R, 0); ctx.quadraticCurveTo(W, 0, W, R);
+  ctx.lineTo(W, H - R); ctx.quadraticCurveTo(W, H, W - R, H);
+  ctx.lineTo(R, H); ctx.quadraticCurveTo(0, H, 0, H - R);
+  ctx.lineTo(0, R); ctx.quadraticCurveTo(0, 0, R, 0); ctx.closePath(); ctx.clip();
+
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0.0, '#1e3a8a'); bgGrad.addColorStop(0.5, '#2563eb'); bgGrad.addColorStop(1.0, '#0ea5e9');
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+  // 開いた専門書
+  ctx.beginPath(); ctx.roundRect(172, 516, 680, 324, 24);
+  ctx.fillStyle = '#0f172a'; ctx.fill();
+  ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)'; ctx.lineWidth = 6; ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(202, 526); ctx.quadraticCurveTo(356, 488, 512, 540);
+  ctx.lineTo(512, 766); ctx.quadraticCurveTo(356, 718, 202, 744); ctx.closePath();
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(512, 540); ctx.quadraticCurveTo(668, 488, 822, 526);
+  ctx.lineTo(822, 744); ctx.quadraticCurveTo(668, 718, 512, 766); ctx.closePath();
+  ctx.fillStyle = '#e2e8f0'; ctx.fill();
+
+  // 角帽
+  ctx.beginPath(); ctx.moveTo(352, 365); ctx.lineTo(352, 468);
+  ctx.quadraticCurveTo(512, 540, 672, 468); ctx.lineTo(672, 365); ctx.closePath();
+  ctx.fillStyle = '#1e293b'; ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(512, 200); ctx.lineTo(812, 338); ctx.lineTo(512, 466); ctx.lineTo(212, 338); ctx.closePath();
+  ctx.fillStyle = '#334155'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 4; ctx.stroke();
+
+  // ゴールドタッセル
+  ctx.beginPath(); ctx.moveTo(512, 332); ctx.quadraticCurveTo(645, 342, 744, 384); ctx.lineTo(744, 514);
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(512, 332, 18, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(744, 504); ctx.lineTo(766, 582); ctx.quadraticCurveTo(744, 594, 722, 582); ctx.closePath();
+  ctx.fillStyle = '#fde047'; ctx.fill();
+
+  drawSparkle(ctx, 220, 225, 24, 'rgba(254, 240, 138, 0.92)');
+  drawSparkle(ctx, 800, 220, 28, 'rgba(255, 255, 255, 0.9)');
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+/* ============================================================================
+   2. 4段講義プレビュー切替
+============================================================================ */
+const LECTURE_DEMOS = {
+  psy: {
+    s1: '明日はいよいよ期末テスト！……のはずなのに、なぜか今になって机の引き出しの整理や漫画の並び替えを猛烈に始めてしまった。',
+    s2Main: 'セルフ・ハンディキャッピング',
+    s2Sub: 'せるふ・はんでぃきゃっぴんぐ / Self-handicapping（心理学）',
+    s3: 'もしテストで悪い点を取っても「部屋を掃除して寝不足だったから仕方ない（本気を出せばできる）」と自分のプライドを守るため、無意識に不利な状況を作り出してしまう心の防衛反応です。',
+    s4: '大学1〜2年の『社会心理学』『パーソナリティ心理学』で必ず登場する自尊感情の防衛戦略！'
+  },
+  biz: {
+    s1: '映画館で2,000円払って観始めた映画が、開始30分で明らかにつまらない……。でも「せっかくお金を払ったし」と最後まで見続けてしまった。',
+    s2Main: 'サンクコスト効果（埋没費用）',
+    s2Sub: 'さんくこすとこうか / Sunk cost fallacy（行動経済学）',
+    s3: 'すでに支払ってしまい絶対に返ってこない費用（時間・お金・労力）が「もったいない」と感じて、損だとわかっていながら撤退できなくなる心理のワナです。',
+    s4: '『行動経済学』の定番テーマ！ビジネスや投資の意思決定でも「これからの損得」だけで判断する重要性を学びます。'
+  },
+  ai: {
+    s1: 'AIチャットに歴史のマイナーな出来事を質問したら、実在しない年号と人物名を、まるで教科書のように堂々と自信満々に答えてきた！',
+    s2Main: 'ハルシネーション（幻覚）',
+    s2Sub: 'はるしねーしょん / Hallucination（AI・計算機科学）',
+    s3: '生成AIは「意味を理解して事実を検索している」のではなく、「次に来そうな確率が高い言葉」を繋げて文章を作る仕組みのため、事実でない内容をもっともらしく生成してしまう現象です。',
+    s4: '『AI・計算機科学』や『情報リテラシー』で最重要のテーマ。AIを賢く使うためのファクトチェックの根拠になります。'
+  }
+};
+
+function switchLectureDemo(key, btn) {
+  document.querySelectorAll('.demo-tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const d = LECTURE_DEMOS[key];
+  if (!d) return;
+  document.getElementById('lecStep1').textContent = d.s1;
+  document.getElementById('lecStep2Main').textContent = d.s2Main;
+  document.getElementById('lecStep2Sub').textContent = d.s2Sub;
+  document.getElementById('lecStep3').textContent = d.s3;
+  document.getElementById('lecStep4').textContent = d.s4;
+}
+
+function answerSampleQuiz(btn, isCorrect, explanation) {
+  const box = btn.closest('.sample-question-box');
+  if (!box) return;
+  box.querySelectorAll('.sample-choice-btn').forEach(b => { b.disabled = true; });
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = box.querySelector('.sample-feedback');
+  if (fb) {
+    fb.className = 'sample-feedback show ' + (isCorrect ? 'ok' : 'ng');
+    fb.textContent = `${isCorrect ? '⭕ ' : '❌ '}${explanation}`;
+  }
+}
+
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+function openLogicaPortal() {
+  const isLocal = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  window.location.href = isLocal ? '../ロジカ・ポータル/index.html' : 'https://bio-labo.github.io/';
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const iconUrl = createAcademiIconDataUrl();
+  document.getElementById('navAcademiIcon').src = iconUrl;
+  document.getElementById('heroAcademiIcon').src = iconUrl;
+  switchLectureDemo('psy', document.querySelector('.demo-tab-btn'));
+});
+</script>
+</body>
+</html>

@@ -3,65 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: 'self';">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%231e3a8a'/><stop offset='50%25' stop-color='%232563eb'/><stop offset='100%25' stop-color='%230ea5e9'/></linearGradient></defs><rect width='1024' height='1024' rx='224' fill='url(%23g)'/><rect x='190' y='515' width='644' height='310' rx='20' fill='%23172554'/><path d='M216,530 Q364,500 512,550 L512,780 Q364,730 216,760 Z' fill='%23f8fafc'/><path d='M808,530 Q660,500 512,550 L512,780 Q660,730 808,760 Z' fill='%23e2e8f0'/><path d='M352,370 L352,465 Q512,525 672,465 L672,370 Z' fill='%231e293b'/><polygon points='512,215 795,335 512,455 229,335' fill='%230f172a' stroke='%23475569' stroke-width='8'/><line x1='740' y1='358' x2='740' y2='510' stroke='%23fbbf24' stroke-width='18' stroke-linecap='round'/><circle cx='740' cy='515' r='22' fill='%23f59e0b'/></svg>">
   <title>アカデミ・ロジカ（ACADEMI LOGICA）｜ 日常あるある×大学学問体験ゲーム</title>
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
-  <link id="appleTouchIconPre" rel="apple-touch-icon-precomposed" href="">
+  <link rel="apple-touch-icon" sizes="180x180" href="academi-logica-icon-1024x1024.png">
+  <link rel="apple-touch-icon-precomposed" href="academi-logica-icon-1024x1024.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="アカデミ・ロジカ">
-  <script>
-  (function(){
-    try {
-      var c = document.createElement('canvas');
-      c.width = 180; c.height = 180;
-      var ctx = c.getContext('2d');
-      if (!ctx) return;
-      if (!ctx.roundRect) {
-        ctx.roundRect = function(x, y, w, h, r) {
-          r = Math.min(r || 0, w / 2, h / 2);
-          this.moveTo(x + r, y); this.lineTo(x + w - r, y);
-          this.quadraticCurveTo(x + w, y, x + w, y + r); this.lineTo(x + w, y + h - r);
-          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h); this.lineTo(x + r, y + h);
-          this.quadraticCurveTo(x, y + h, x, y + h - r); this.lineTo(x, y + r);
-          this.quadraticCurveTo(x, y, x + r, y);
-        };
-      }
-      ctx.scale(180 / 1024, 180 / 1024);
-      var W = 1024, H = 1024;
-      var bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0.0, '#1e3a8a'); bg.addColorStop(0.5, '#2563eb'); bg.addColorStop(1.0, '#0ea5e9');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-      ctx.beginPath(); ctx.roundRect(172, 516, 680, 324, 24);
-      ctx.fillStyle = '#0f172a'; ctx.fill();
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)'; ctx.lineWidth = 6; ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(202, 526); ctx.quadraticCurveTo(356, 488, 512, 540);
-      ctx.lineTo(512, 766); ctx.quadraticCurveTo(356, 718, 202, 744); ctx.closePath();
-      ctx.fillStyle = '#ffffff'; ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(512, 540); ctx.quadraticCurveTo(668, 488, 822, 526);
-      ctx.lineTo(822, 744); ctx.quadraticCurveTo(668, 718, 512, 766); ctx.closePath();
-      ctx.fillStyle = '#e2e8f0'; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(352, 365); ctx.lineTo(352, 468);
-      ctx.quadraticCurveTo(512, 540, 672, 468); ctx.lineTo(672, 365); ctx.closePath();
-      ctx.fillStyle = '#1e293b'; ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(512, 200); ctx.lineTo(812, 338); ctx.lineTo(512, 466); ctx.lineTo(212, 338); ctx.closePath();
-      ctx.fillStyle = '#334155'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 4; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(512, 332); ctx.quadraticCurveTo(645, 342, 744, 384); ctx.lineTo(744, 514);
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.stroke();
-      ctx.beginPath(); ctx.arc(512, 332, 18, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
-      ctx.beginPath(); ctx.moveTo(744, 504); ctx.lineTo(766, 582); ctx.quadraticCurveTo(744, 594, 722, 582); ctx.closePath();
-      ctx.fillStyle = '#fde047'; ctx.fill();
-      var pngUrl = c.toDataURL('image/png');
-      document.getElementById('appleTouchIcon').href = pngUrl;
-      document.getElementById('appleTouchIconPre').href = pngUrl;
-    } catch (e) {}
-  })();
-  </script>
   <style>
     :root {
       --bg-main: #f1f5f9;

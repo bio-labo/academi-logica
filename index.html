@@ -4,8 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%232563eb'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' font-size='60'>🎓</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%231e3a8a'/><stop offset='50%25' stop-color='%232563eb'/><stop offset='100%25' stop-color='%230ea5e9'/></linearGradient></defs><rect width='1024' height='1024' rx='224' fill='url(%23g)'/><rect x='190' y='515' width='644' height='310' rx='20' fill='%23172554'/><path d='M216,530 Q364,500 512,550 L512,780 Q364,730 216,760 Z' fill='%23f8fafc'/><path d='M808,530 Q660,500 512,550 L512,780 Q660,730 808,760 Z' fill='%23e2e8f0'/><path d='M352,370 L352,465 Q512,525 672,465 L672,370 Z' fill='%231e293b'/><polygon points='512,215 795,335 512,455 229,335' fill='%230f172a' stroke='%23475569' stroke-width='8'/><line x1='740' y1='358' x2='740' y2='510' stroke='%23fbbf24' stroke-width='18' stroke-linecap='round'/><circle cx='740' cy='515' r='22' fill='%23f59e0b'/></svg>">
   <title>アカデミ・ロジカ（ACADEMI LOGICA）｜ 日常あるある×大学学問体験ゲーム</title>
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="appleTouchIconPre" rel="apple-touch-icon-precomposed" href="">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="アカデミ・ロジカ">
+  <script>
+  (function(){
+    try {
+      var c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      var ctx = c.getContext('2d');
+      if (!ctx) return;
+      if (!ctx.roundRect) {
+        ctx.roundRect = function(x, y, w, h, r) {
+          r = Math.min(r || 0, w / 2, h / 2);
+          this.moveTo(x + r, y); this.lineTo(x + w - r, y);
+          this.quadraticCurveTo(x + w, y, x + w, y + r); this.lineTo(x + w, y + h - r);
+          this.quadraticCurveTo(x + w, y + h, x + w - r, y + h); this.lineTo(x + r, y + h);
+          this.quadraticCurveTo(x, y + h, x, y + h - r); this.lineTo(x, y + r);
+          this.quadraticCurveTo(x, y, x + r, y);
+        };
+      }
+      ctx.scale(180 / 1024, 180 / 1024);
+      var W = 1024, H = 1024;
+      var bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0.0, '#1e3a8a'); bg.addColorStop(0.5, '#2563eb'); bg.addColorStop(1.0, '#0ea5e9');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.beginPath(); ctx.roundRect(172, 516, 680, 324, 24);
+      ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)'; ctx.lineWidth = 6; ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(202, 526); ctx.quadraticCurveTo(356, 488, 512, 540);
+      ctx.lineTo(512, 766); ctx.quadraticCurveTo(356, 718, 202, 744); ctx.closePath();
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(512, 540); ctx.quadraticCurveTo(668, 488, 822, 526);
+      ctx.lineTo(822, 744); ctx.quadraticCurveTo(668, 718, 512, 766); ctx.closePath();
+      ctx.fillStyle = '#e2e8f0'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(352, 365); ctx.lineTo(352, 468);
+      ctx.quadraticCurveTo(512, 540, 672, 468); ctx.lineTo(672, 365); ctx.closePath();
+      ctx.fillStyle = '#1e293b'; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(512, 200); ctx.lineTo(812, 338); ctx.lineTo(512, 466); ctx.lineTo(212, 338); ctx.closePath();
+      ctx.fillStyle = '#334155'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(512, 332); ctx.quadraticCurveTo(645, 342, 744, 384); ctx.lineTo(744, 514);
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(512, 332, 18, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(744, 504); ctx.lineTo(766, 582); ctx.quadraticCurveTo(744, 594, 722, 582); ctx.closePath();
+      ctx.fillStyle = '#fde047'; ctx.fill();
+      var pngUrl = c.toDataURL('image/png');
+      document.getElementById('appleTouchIcon').href = pngUrl;
+      document.getElementById('appleTouchIconPre').href = pngUrl;
+    } catch (e) {}
+  })();
+  </script>
   <style>
     :root {
       --bg-main: #f1f5f9;
@@ -149,23 +205,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #2563eb, #8b5cf6);
-      color: #ffffff;
-      line-height: 1;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.32);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
     }
 
-    .brand-badge-emoji {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      line-height: 1;
-      transform: translate(1px, 1px);
+    .brand-badge-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .top-bar-right {
@@ -996,6 +1047,175 @@
       font-size: 0.88em;
     }
 
+    /* 大学先取り講義画面 */
+    .lecture-progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .lecture-dot {
+      flex: 1;
+      min-width: 28px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .lecture-dot.done {
+      background: var(--success);
+    }
+
+    .lecture-dot.current {
+      background: var(--primary);
+      transform: scaleY(1.25);
+    }
+
+    .lecture-card {
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .lecture-step-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78em;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .lecture-step-tag.step1 {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .lecture-step-tag.step2 {
+      background: var(--bg-tint);
+      color: var(--primary);
+    }
+
+    .lecture-step-tag.step3 {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .lecture-case-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-main);
+      border-left: 5px solid var(--warn);
+      font-size: 1.02em;
+      font-weight: 600;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .lecture-term-hero {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--bg-tint) 0%, var(--bg-card) 100%);
+      border: 2.5px solid var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .lecture-term-title {
+      font-size: 1.45em;
+      font-weight: 900;
+      color: var(--primary);
+      margin: 4px 0 6px;
+      word-break: break-word;
+    }
+
+    .lecture-term-sub {
+      font-size: 0.88em;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .lecture-core-point {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success);
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .lecture-detail-text {
+      font-size: 0.98em;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .lecture-prof-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-color);
+      font-size: 0.92em;
+      line-height: 1.7;
+    }
+
+    .lecture-prof-title {
+      font-weight: 900;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .lecture-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .lecture-prev-btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      font-weight: 800;
+    }
+
+    .lecture-prev-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .lecture-next-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.04em;
+      box-shadow: 0 4px 0 #1e3a8a;
+      text-align: center;
+    }
+
+    .lecture-next-btn.to-quiz {
+      background: linear-gradient(135deg, #16a34a, #059669);
+      box-shadow: 0 4px 0 #065f46;
+    }
+
+    .lecture-next-btn:active {
+      transform: translateY(2px);
+    }
+
     @media (max-width: 520px) {
       .hero-title { font-size: 1.65em; }
       .hero-stats-grid { gap: 8px; }
@@ -1010,7 +1230,26 @@
     <header class="top-bar">
       <div class="top-bar-left">
         <button type="button" class="brand-btn" id="btnHomeLogo" aria-label="タイトル画面へ戻る">
-          <span class="brand-badge" aria-hidden="true"><span class="brand-badge-emoji">🎓</span></span>
+          <span class="brand-badge" aria-hidden="true">
+            <svg class="brand-badge-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+              <defs>
+                <linearGradient id="headerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e3a8a"/>
+                  <stop offset="50%" stop-color="#2563eb"/>
+                  <stop offset="100%" stop-color="#0ea5e9"/>
+                </linearGradient>
+              </defs>
+              <rect width="1024" height="1024" rx="224" ry="224" fill="url(#headerLogoGrad)"/>
+              <rect x="190" y="515" width="644" height="310" rx="20" fill="#172554"/>
+              <path d="M216,530 Q364,500 512,550 L512,780 Q364,730 216,760 Z" fill="#f8fafc"/>
+              <path d="M808,530 Q660,500 512,550 L512,780 Q660,730 808,760 Z" fill="#e2e8f0"/>
+              <path d="M352,370 L352,465 Q512,525 672,465 L672,370 Z" fill="#1e293b"/>
+              <polygon points="512,215 795,335 512,455 229,335" fill="#0f172a" stroke="#475569" stroke-width="8"/>
+              <line x1="740" y1="358" x2="740" y2="510" stroke="#fbbf24" stroke-width="18" stroke-linecap="round"/>
+              <circle cx="740" cy="515" r="22" fill="#f59e0b"/>
+              <circle cx="512" cy="335" r="18" fill="#fbbf24"/>
+            </svg>
+          </span>
           <span id="headerAppTitle">アカデミ・ロジカ</span>
         </button>
       </div>
@@ -1062,6 +1301,12 @@
             <button type="button" class="btn-secondary-3d" id="btnTitleGlossary">
               📖 大学用語図鑑を見る
             </button>
+            <button type="button" class="btn-secondary-3d" id="btnTitleTransfer" onclick="openLogicaTransferModal()">
+              📲 セーブ引き継ぎ
+            </button>
+            <button type="button" class="btn-secondary-3d" id="btnTitleReload" onclick="logicaForceReload()">
+              🔄 最新に更新
+            </button>
           </div>
         </div>
       </section>
@@ -1082,6 +1327,47 @@
           <button type="button" class="back-btn" id="btnDiscBackCat">◀ 5大ジャンルへ</button>
         </div>
         <div class="disc-grid" id="disciplineList"></div>
+      </section>
+
+      <!-- ③.5 大学先取り講義画面 -->
+      <section id="screen-lecture" class="screen">
+        <div class="section-header">
+          <div class="quiz-top-meta" style="margin-bottom:0;">
+            <span class="quiz-badge" id="lectureDiscBadge">学科講義</span>
+            <span class="stat-pill" id="lectureCounterPill">📖 講義 1 / 6</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="back-btn" id="btnLectureSkipToQuiz">⚡ クイズへ直行</button>
+            <button type="button" class="back-btn" id="btnLectureQuit">✕ 戻る</button>
+          </div>
+        </div>
+
+        <div class="lecture-progress-dots" id="lectureProgressDots"></div>
+
+        <div class="lecture-card">
+          <span class="lecture-step-tag step1">STEP 1：まずは日常のあるあるを想像しよう</span>
+          <div class="lecture-case-box" id="lectureCaseText"></div>
+
+          <div class="lecture-term-hero" id="lectureTermHero">
+            <span class="lecture-step-tag step2" style="margin-bottom:4px;">STEP 2：これを説明する大学用語</span>
+            <div class="lecture-term-title" id="lectureTermMain"></div>
+            <div class="lecture-term-sub" id="lectureTermSub"></div>
+          </div>
+
+          <span class="lecture-step-tag step3">STEP 3：なぜそうなる？（本質メカニズム）</span>
+          <div class="lecture-core-point" id="lectureCorePoint"></div>
+          <div class="lecture-detail-text" id="lectureDetailText"></div>
+
+          <div class="lecture-prof-box">
+            <div class="lecture-prof-title">🎓 大学での学び・教授の補足メモ</div>
+            <div id="lectureUniMemo"></div>
+          </div>
+
+          <div class="lecture-nav-row">
+            <button type="button" class="lecture-prev-btn" id="btnLecturePrev">◀ 前の講義</button>
+            <button type="button" class="lecture-next-btn" id="btnLectureNext">次の講義へ ➔</button>
+          </div>
+        </div>
       </section>
 
       <!-- ④ クイズ画面 -->
@@ -1184,6 +1470,14 @@
       <div class="setting-row">
         <span>🔊 効果音</span>
         <button type="button" class="icon-btn" id="btnToggleSound">ON</button>
+      </div>
+      <div class="setting-row">
+        <span>📲 セーブデータ引き継ぎ</span>
+        <button type="button" class="icon-btn" onclick="openLogicaTransferModal()">引き継ぎ</button>
+      </div>
+      <div class="setting-row">
+        <span>🔄 アプリを最新に更新</span>
+        <button type="button" class="icon-btn" onclick="logicaForceReload()">更新</button>
       </div>
       <div class="setting-row">
         <span>🗑️ 学習データ初期化</span>
@@ -7925,7 +8219,7 @@
         quickBtn.className = "disc-play-btn";
         quickBtn.style.background = cat.color;
         quickBtn.style.boxShadow = "0 4px 0 " + cat.darkColor;
-        quickBtn.textContent = "▶ 6問サクッと（未習得優先）";
+        quickBtn.textContent = "📖 講義＋クイズで学ぶ（6問）";
         quickBtn.addEventListener("click", () => {
           playTone("click");
           startDisciplineQuiz(cat, disc, "quick");
@@ -7934,7 +8228,7 @@
         const allBtn = document.createElement("button");
         allBtn.type = "button";
         allBtn.className = "disc-play-sub-btn";
-        allBtn.textContent = "🔥 全" + qs.length + "問に挑む";
+        allBtn.textContent = "🔥 全" + qs.length + "問 実力テスト";
         allBtn.addEventListener("click", () => {
           playTone("click");
           startDisciplineQuiz(cat, disc, "all");
@@ -7964,6 +8258,61 @@
         copy[j] = tmp;
       }
       return copy;
+    }
+
+    let lectureIndex = 0;
+
+    function renderLectureSlide() {
+      const items = quizSession.items;
+      const total = items.length;
+      if (total === 0) return;
+
+      const q = items[lectureIndex];
+      const badge = document.getElementById("lectureDiscBadge");
+      badge.textContent = quizSession.disciplineName + " 講義";
+      badge.style.background = quizSession.badgeColor;
+
+      document.getElementById("lectureCounterPill").textContent = "📖 講義 " + (lectureIndex + 1) + " / " + total;
+
+      const dotsBox = document.getElementById("lectureProgressDots");
+      dotsBox.replaceChildren();
+      items.forEach((_, i) => {
+        const dot = document.createElement("div");
+        dot.className = "lecture-dot" + (i < lectureIndex ? " done" : "") + (i === lectureIndex ? " current" : "");
+        dotsBox.appendChild(dot);
+      });
+
+      document.getElementById("lectureCaseText").textContent = q.caseText;
+      document.getElementById("lectureTermMain").textContent = q.term;
+      document.getElementById("lectureTermSub").textContent = q.reading + " ／ " + q.en;
+
+      const termHero = document.getElementById("lectureTermHero");
+      termHero.style.borderColor = quizSession.badgeColor;
+
+      document.getElementById("lectureCorePoint").textContent = "💡 核心ポイント：" + q.hint;
+      document.getElementById("lectureDetailText").textContent = q.explanation;
+      document.getElementById("lectureUniMemo").textContent = q.uniMemo;
+
+      document.getElementById("btnLecturePrev").disabled = lectureIndex === 0;
+      const nextBtn = document.getElementById("btnLectureNext");
+      if (lectureIndex + 1 >= total) {
+        nextBtn.textContent = "🔥 理解完了！確認クイズ（" + total + "問）へ進む ➔";
+        nextBtn.classList.add("to-quiz");
+      } else {
+        nextBtn.textContent = "なるほど！次の講義へ（" + (lectureIndex + 2) + " / " + total + "）➔";
+        nextBtn.classList.remove("to-quiz");
+      }
+    }
+
+    function beginQuizFromLecture() {
+      quizSession.items = shuffleArray(quizSession.items);
+      quizSession.index = 0;
+      quizSession.score = 0;
+      quizSession.combo = 0;
+      quizSession.answered = false;
+      quizSession.results = [];
+      renderQuestion();
+      showScreen("screen-quiz");
     }
 
     function startDisciplineQuiz(cat, disc, countMode) {
@@ -7996,8 +8345,15 @@
         answered: false,
         results: []
       };
-      renderQuestion();
-      showScreen("screen-quiz");
+
+      if (modeType === "quick") {
+        lectureIndex = 0;
+        renderLectureSlide();
+        showScreen("screen-lecture");
+      } else {
+        renderQuestion();
+        showScreen("screen-quiz");
+      }
     }
 
     function startRandomQuiz() {
@@ -8325,6 +8681,42 @@
         showScreen("screen-categories");
       });
 
+      // 大学先取り講義操作
+      document.getElementById("btnLecturePrev").addEventListener("click", () => {
+        if (lectureIndex > 0) {
+          playTone("click");
+          lectureIndex -= 1;
+          renderLectureSlide();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btnLectureNext").addEventListener("click", () => {
+        playTone("click");
+        if (lectureIndex + 1 >= quizSession.items.length) {
+          beginQuizFromLecture();
+        } else {
+          lectureIndex += 1;
+          renderLectureSlide();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btnLectureSkipToQuiz").addEventListener("click", () => {
+        playTone("click");
+        beginQuizFromLecture();
+      });
+
+      document.getElementById("btnLectureQuit").addEventListener("click", () => {
+        playTone("click");
+        if (selectedCategoryId) {
+          renderDisciplines(selectedCategoryId);
+          showScreen("screen-disciplines");
+        } else {
+          showScreen("screen-title");
+        }
+      });
+
       // クイズ操作
       document.getElementById("btnShowHint").addEventListener("click", () => {
         playTone("click");
@@ -8458,6 +8850,168 @@
     }
 
     document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+
+  <!-- 📲 セーブデータ引き継ぎモーダル -->
+  <style>
+    .logica-tr-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.72); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:99999; padding:16px; }
+    .logica-tr-backdrop.open { display:flex; }
+    .logica-tr-card { width:100%; max-width:460px; background:#ffffff; color:#0f172a; border-radius:18px; border:2px solid #2563eb; box-shadow:0 20px 50px rgba(0,0,0,0.45); overflow:hidden; font-family:inherit; }
+    .logica-tr-head { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; font-weight:900; font-size:1rem; }
+    .logica-tr-close { background:rgba(255,255,255,0.2); border:none; color:#fff; width:28px; height:28px; border-radius:8px; cursor:pointer; font-weight:900; }
+    .logica-tr-body { padding:16px; display:flex; flex-direction:column; gap:12px; font-size:0.86rem; }
+    .logica-tr-box { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px; }
+    .logica-tr-title { font-weight:900; color:#1d4ed8; margin-bottom:4px; }
+    .logica-tr-desc { font-size:0.78rem; color:#475569; margin-bottom:8px; line-height:1.45; }
+    .logica-tr-btn { width:100%; padding:10px 12px; border:none; border-radius:10px; font-weight:900; cursor:pointer; font-size:0.88rem; color:#fff; background:#2563eb; }
+    .logica-tr-btn.import { background:#7c3aed; margin-top:8px; }
+    .logica-tr-ta { width:100%; min-height:84px; padding:8px; border-radius:8px; border:1.5px solid #94a3b8; font-size:0.76rem; font-family:monospace; color:#0f172a; background:#fff; resize:vertical; }
+    .logica-tr-msg { font-size:0.78rem; font-weight:800; min-height:1.2em; color:#059669; }
+    .logica-tr-msg.err { color:#dc2626; }
+  </style>
+  <div id="logicaTransferModal" class="logica-tr-backdrop" onclick="if(event.target===this) closeLogicaTransferModal()">
+    <div class="logica-tr-card">
+      <div class="logica-tr-head">
+        <span>📲 セーブデータ引き継ぎ</span>
+        <button type="button" class="logica-tr-close" onclick="closeLogicaTransferModal()">✕</button>
+      </div>
+      <div class="logica-tr-body">
+        <div class="logica-tr-box">
+          <div class="logica-tr-title">1️⃣ 書き出し（クリップボードにコピー）</div>
+          <div class="logica-tr-desc">現在の学習記録・設定（localStorage）をJSON形式でコピーします。</div>
+          <button type="button" class="logica-tr-btn" onclick="exportLogicaSaveData()">📋 セーブデータをコピー</button>
+        </div>
+        <div class="logica-tr-box">
+          <div class="logica-tr-title">2️⃣ 読み込み（貼り付けて復元）</div>
+          <div class="logica-tr-desc">コピーしたJSON文字列を下に貼り付けて「復元してリロード」を押してください。</div>
+          <textarea id="logicaTransferTextarea" class="logica-tr-ta" placeholder="ここにコピーしたセーブデータ（JSON）を貼り付け..."></textarea>
+          <button type="button" class="logica-tr-btn import" onclick="importLogicaSaveData()">📥 貼り付けたデータで復元（リロード）</button>
+        </div>
+        <button type="button" class="logica-tr-btn" style="background:#059669;" onclick="logicaForceReload()">🔄 アプリを最新に更新（再読み込み）</button>
+        <div id="logicaTransferMsg" class="logica-tr-msg"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var APP_ID = 'academi_logica';
+    var ALLOWED_KEYS = ['academi_logica_save_v1'];
+    function setMsg(text, isErr) {
+      var el = document.getElementById('logicaTransferMsg');
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = 'logica-tr-msg' + (isErr ? ' err' : '');
+    }
+    window.openLogicaTransferModal = function() {
+      var m = document.getElementById('logicaTransferModal');
+      var ta = document.getElementById('logicaTransferTextarea');
+      if (ta) ta.value = '';
+      setMsg('', false);
+      if (m) m.classList.add('open');
+    };
+    window.closeLogicaTransferModal = function() {
+      var m = document.getElementById('logicaTransferModal');
+      if (m) m.classList.remove('open');
+    };
+    function copyTextFallback(text) {
+      var ta = document.getElementById('logicaTransferTextarea');
+      if (ta) { ta.value = text; ta.focus(); ta.select(); try { ta.setSelectionRange(0, text.length); } catch(_){} }
+      try {
+        if (document.execCommand('copy')) {
+          setMsg('✅ クリップボードにコピーしました！移行先で貼り付けてください。', false);
+          return;
+        }
+      } catch(_) {}
+      setMsg('📋 上の欄にデータを出力しました。全選択してコピーしてください。', false);
+    }
+    window.exportLogicaSaveData = function() {
+      try {
+        if (typeof saveState === 'function') saveState();
+        var data = {};
+        for (var i = 0; i < ALLOWED_KEYS.length; i++) {
+          var k = ALLOWED_KEYS[i];
+          var v = localStorage.getItem(k);
+          if (v !== null) data[k] = v;
+        }
+        var payload = JSON.stringify({ app: APP_ID, version: 1, exportedAt: new Date().toISOString(), data: data });
+        var ta = document.getElementById('logicaTransferTextarea');
+        if (ta) ta.value = payload;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(function() {
+            setMsg('✅ クリップボードにコピーしました！移行先で貼り付けてください。', false);
+          }).catch(function() { copyTextFallback(payload); });
+        } else {
+          copyTextFallback(payload);
+        }
+      } catch (e) {
+        setMsg('❌ 書き出しに失敗しました。', true);
+      }
+    };
+    window.importLogicaSaveData = function() {
+      var ta = document.getElementById('logicaTransferTextarea');
+      var raw = ta ? ta.value.trim() : '';
+      if (!raw) { setMsg('⚠️ セーブデータを貼り付けてください。', true); return; }
+      if (raw.length > 500000) { setMsg('❌ データサイズが大きすぎます。', true); return; }
+      try {
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('invalid');
+        var dataMap = null;
+        if (parsed.app && parsed.data && typeof parsed.data === 'object' && !Array.isArray(parsed.data)) {
+          if (parsed.app !== APP_ID) {
+            setMsg('❌ 別ゲーム（' + String(parsed.app) + '）のデータです。', true);
+            return;
+          }
+          dataMap = parsed.data;
+        } else if (parsed.masteredIds !== undefined || parsed.clearedDepts !== undefined) {
+          dataMap = { academi_logica_save_v1: raw };
+        } else {
+          throw new Error('unknown');
+        }
+        var restoredCount = 0;
+        for (var i = 0; i < ALLOWED_KEYS.length; i++) {
+          var k = ALLOWED_KEYS[i];
+          if (Object.prototype.hasOwnProperty.call(dataMap, k) && typeof dataMap[k] === 'string') {
+            localStorage.setItem(k, dataMap[k]);
+            restoredCount++;
+          }
+        }
+        if (restoredCount === 0) {
+          setMsg('⚠️ 復元可能なデータが見つかりませんでした。', true);
+          return;
+        }
+        setMsg('🎉 復元しました！ページを再読み込みします...', false);
+        setTimeout(function() { location.reload(); }, 400);
+      } catch (e) {
+        setMsg('❌ 無効なデータ形式です。コピーしたJSONをそのまま貼り付けてください。', true);
+      }
+    };
+    window.logicaForceReload = function() {
+      try { if (typeof saveState === 'function') saveState(); } catch(_) {}
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            regs.forEach(function(r) { try { r.update(); } catch(_) {} });
+          }).catch(function(){});
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(function(keys) {
+            keys.forEach(function(k) { try { caches.delete(k); } catch(_) {} });
+          }).catch(function(){});
+        }
+      } catch(_) {}
+      setTimeout(function() {
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            var u = new URL(window.location.href);
+            u.searchParams.set('_v', String(Date.now()));
+            window.location.replace(u.toString());
+            return;
+          }
+        } catch(_) {}
+        window.location.reload();
+      }, 120);
+    };
+  })();
   </script>
 </body>
 </html>
